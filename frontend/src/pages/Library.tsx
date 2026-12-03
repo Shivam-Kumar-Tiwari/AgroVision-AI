@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { BookOpen, CircleHelp, ExternalLink, Leaf, Search } from 'lucide-react'
-import { type Dataset, type Disease, sampleUrl, useApi, withExperiment } from '../api'
+import { browserInference, type Dataset, type Disease, sampleUrl, useApi, withExperiment } from '../api'
 import { DiseaseNotes } from './Detection'
 import student from '../../../data/student_info.json'
 
@@ -50,7 +50,17 @@ export function About() {
       <section className="card section-card"><h2>Student information</h2><dl className="student">
         {studentFields.filter(([, key]) => student[key]).map(([label, key]) => <div key={key}><dt>{label}</dt><dd>{student[key]}</dd></div>)}
       </dl></section>
-      <section className="card section-card"><h2>Model setup</h2><p>Import a trusted training bundle to enable predictions and evaluation analytics. When QUICK and FULL are installed, use the experiment selector to switch between them.</p><p>Start the Windows application by opening <code>Start_AgroVision.cmd</code>.</p></section>
+      <section className="card section-card"><h2>Model setup</h2>
+        {browserInference ? <>
+          <p>The browser edition uses the optimized FULL Custom CNN. The QUICK results and other evaluated models remain available for research comparison.</p>
+          <p>Leaf images stay on your device. The browser downloads the model and runs it locally. AgroVision is a free academic classifier for PlantVillage labels. Consult a qualified specialist for field diagnosis.</p>
+          <p>Trained on original PlantVillage images by David P. Hughes and Marcel Salathé. FULL CNN browser weights are available under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+        </> : <>
+          <p>Import a trusted training bundle to enable predictions and evaluation analytics. When QUICK and FULL are installed, use the experiment selector to switch between them.</p>
+          <p>Start the Windows application by opening <code>Start_AgroVision.cmd</code>.</p>
+        </>}
+        <a className="text-link" href="https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI" target="_blank" rel="noreferrer">GitHub source and model attribution <ExternalLink size={14} /></a>
+      </section>
       <section className="card section-card"><h2>Limitations and future work</h2><p>PlantVillage images were largely collected in controlled conditions. Unknown crops, visually similar disorders and variable lighting can reduce reliability. Some images have no physical leaf grouping metadata.</p><p>Future work includes testing on independently collected field images and evaluating confidence calibration.</p>
       <a className="text-link" href="https://doi.org/10.3389/fpls.2016.01419" target="_blank" rel="noreferrer">PlantVillage research paper <ExternalLink size={14} /></a></section>
     </div>
