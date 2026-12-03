@@ -1,4 +1,7 @@
 export const IMAGE_SIZE = 224
+// Match Pillow's fixed-point coefficients and rounding for 8-bit RGB resampling.
+const coefficientScale = 2 ** 22
+const halfScale = coefficientScale / 2
 
 // Inspect encoded dimensions before allocating a decoded bitmap.
 function dimensions(bytes: Uint8Array): [number, number] {
@@ -27,13 +30,14 @@ function dimensions(bytes: Uint8Array): [number, number] {
 function bilinearWeights(size: number, output: number) {
   const scale = size / IMAGE_SIZE
   const radius = Math.max(1, scale)
+  const inverseRadius = 1 / radius
   const center = (output + 0.5) * scale
   const first = Math.max(0, Math.floor(center - radius + 0.5))
   const limit = Math.min(size, Math.floor(center + radius + 0.5))
   const weights = Array.from({ length: limit - first }, (_, i) =>
-    Math.max(0, 1 - Math.abs(first + i + 0.5 - center) / radius))
+    Math.max(0, 1 - Math.abs((first + i - center + 0.5) * inverseRadius)))
   const total = weights.reduce((sum, weight) => sum + weight, 0)
-  return { first, weights: weights.map((weight) => weight / total) }
+  return { first, weights: weights.map((weight) => Math.round(weight / total * coefficientScale)) }
 }
 
 function resize(rgb: Uint8ClampedArray, width: number, height: number) {
@@ -42,11 +46,11 @@ function resize(rgb: Uint8ClampedArray, width: number, height: number) {
     const { first, weights } = bilinearWeights(width, x)
     for (let y = 0; y < height; y++) {
       for (let channel = 0; channel < 3; channel++) {
-        let sum = 0
+        let sum = halfScale
         for (let i = 0; i < weights.length; i++) {
           sum += rgb[(y * width + first + i) * 4 + channel] * weights[i]
         }
-        horizontal[(y * IMAGE_SIZE + x) * 3 + channel] = Math.round(sum)
+        horizontal[(y * IMAGE_SIZE + x) * 3 + channel] = Math.floor(sum / coefficientScale)
       }
     }
   }
@@ -55,9 +59,9 @@ function resize(rgb: Uint8ClampedArray, width: number, height: number) {
   for (let y = 0; y < IMAGE_SIZE; y++) {
     const { first, weights } = bilinearWeights(height, y)
     for (let x = 0; x < rowSize; x++) {
-      let sum = 0
+      let sum = halfScale
       for (let i = 0; i < weights.length; i++) sum += horizontal[(first + i) * rowSize + x] * weights[i]
-      pixels[y * rowSize + x] = Math.round(sum)
+      pixels[y * rowSize + x] = Math.floor(sum / coefficientScale)
     }
   }
   return pixels

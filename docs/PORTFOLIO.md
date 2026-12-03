@@ -10,7 +10,7 @@ Deep learning-based plant disease classification using Custom CNN, MobileNetV2 a
 
 - Audited 54,305 original PlantVillage color images, removed 21 exact RGB duplicates, and froze group-aware splits across 14 crop species and 38 categories.
 - Evaluated six CNN model versions and delivered a 4.99 MB optimized classifier that scored 98.27% held-out accuracy and 98.00% macro F1 with 26.01 ms median local CPU inference and preprocessing.
-- Built an offline React and FastAPI application with real TensorFlow predictions, top-three scores, class-level error analysis, and documented model import and reproducibility workflows.
+- Shipped a React and FastAPI research application with offline Windows inference and a live Vercel demo that runs the optimized CNN in-browser through ONNX Runtime Web. [Source](https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI) · [Demo](https://agrovision-ai-jade.vercel.app/)
 
 ## One-minute explanation
 

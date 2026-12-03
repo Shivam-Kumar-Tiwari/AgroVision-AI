@@ -36,8 +36,16 @@ Each native ONNX candidate matched the original Keras top-1 and ordered top-3 on
 
 The six graphs total 216.54 MB. The ONNX Runtime Web 1.32 standard WASM and module take about 14.87 MB before compression. The runtime and FULL CNN together would take about 15.8 seconds to transfer at 10 Mb/s without compression or caching. This transfer estimate excludes browser initialization and device compute.
 
-An independent Edge 158 WebAssembly run decoded all 114 original images with the staged frontend, then passed their RGB tensors to the FULL ONNX CNN. It agreed on 114 top-1 and 112 ordered top-3 predictions. Both engines classified 112 images correctly. The mean absolute probability difference was 0.0000100 and the largest was 0.00436. JPEG decoding and resizing occur in the browser for this check.
+An independent Edge 158 WebAssembly run decoded all 114 original images with the staged frontend, then passed their RGB tensors to the FULL ONNX CNN. It agreed with Keras on 114 top-1 and 114 ordered top-3 predictions. Both engines classified 112 images correctly. The mean absolute probability difference was 1.52e-9 and the largest was 4.77e-7. Synthetic opaque PNG and EXIF-rotated JPEG checks matched Pillow throughout the resized RGB arrays. The browser uses the same fixed-point bilinear rounding as Pillow for opaque RGB images.
 
-The same local headless browser run measured 80.2 ms median and 109.3 ms p95 for the warm forward call, and 89.6 ms median and 122.5 ms p95 for warm decoding and inference combined. The first WASM session took approximately 582 ms to initialize on localhost, with model transfer from the local harness measured separately. These measurements describe the test computer and do not establish deployment latency. The browser returned errors for corrupt data and a file exceeding the 10 MB limit.
+The same local headless browser run measured 57.5 ms median and 93.7 ms p95 for the warm forward call, and 62.3 ms median and 101.2 ms p95 for warm decoding and inference combined. The first WASM session took 363.5 ms to initialize on localhost. The subsequent first decode and inference took 105.2 ms. Model transfer from a local harness took 99.1 ms and is separate from these runtime results. The browser returned errors for corrupt data and for a file exceeding 10 MB. Production startup and mobile performance still need testing on the deployed site.
 
 Model files, model fixtures containing dataset paths, and original dataset images stay private until redistribution rights and publication are approved.
+
+For private reproduction, use TensorFlow 2.20.0, Keras 3.13.2, tf2onnx 1.17.0, ONNX 1.23.2 and ONNX Runtime 1.32.0 in a separate conversion environment. From the repository root, point the converter to both trusted local inputs:
+
+```powershell
+python -m scripts.export_browser_models --artifacts artifacts --dataset "<PlantVillage color directory>" --output .cache/browser-private --experiment full-63a0a0dd0ce760a2 --models custom_cnn
+```
+
+The converter checks the original graph checksum, class ordering and decoded RGB hashes for the test fixture. It exports float32 weights without training or quantization and checks agreement before writing the candidate. Its generated probability fixture is intended for private validation.

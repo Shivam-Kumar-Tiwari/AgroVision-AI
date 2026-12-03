@@ -12,7 +12,7 @@ from PIL import Image
 from backend.app.config import ARTIFACTS, DATA, INPUT_SPEC, MAX_UPLOAD_BYTES, MODEL_NAMES
 from backend.app.import_bundle import check_path, import_bundle, set_default_experiment, write_active_reference
 from backend.app.main import create_app
-from backend.app.services.artifacts import ArtifactError, active_bundle
+from backend.app.services.artifacts import BASELINE_BACKUP, ArtifactError, active_bundle
 from backend.app.services.inference import decode_leaf
 
 
@@ -222,7 +222,14 @@ def test_phase3_baseline_analytics_is_research_only():
     if current.status_code != 200 or not current.json()["metadata"].get("baseline_reference"):
         pytest.skip("Phase 3 artifacts are not active.")
     optimized = current.json()
-    original = client.get("/api/metrics/custom_cnn_baseline", params=query).json()
+    original_response = client.get("/api/metrics/custom_cnn_baseline", params=query)
+    if not BASELINE_BACKUP.is_file():
+        assert original_response.status_code == 404
+        assert client.post("/api/predict", data={"model_id": "custom_cnn_baseline"},
+                           files={"file": ("leaf.png", image_bytes())}).status_code == 404
+        return
+    assert original_response.status_code == 200
+    original = original_response.json()
     assert original["research_only"] and original["name"] == "Original Custom CNN"
     assert optimized["name"] == "Optimized Custom CNN"
     assert original["metadata"]["split_sha256"] == optimized["metadata"]["split_sha256"]

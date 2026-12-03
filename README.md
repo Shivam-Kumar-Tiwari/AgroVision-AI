@@ -8,7 +8,7 @@ AgroVision AI is a research application for classifying leaf photographs into **
 ![TensorFlow 2.20](https://img.shields.io/badge/TensorFlow-2.20-FF6F00)
 ![React 19](https://img.shields.io/badge/React-19-087EA4)
 
-[Research results](#research-results) · [Run on Windows](#run-on-windows) · [Reproduce the experiments](#training-reproducibility) · [Deployment](docs/DEPLOYMENT.md) · [Security and privacy](SECURITY.md)
+[Live demo](https://agrovision-ai-jade.vercel.app/) · [FULL CNN model release](https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI/releases/tag/v1.0.0) · [Research results](#research-results) · [Run on Windows](#run-on-windows) · [Deployment](docs/DEPLOYMENT.md)
 
 ## Highlights
 
@@ -89,7 +89,7 @@ The benchmark covers image preparation and synchronized inference on an Intel Co
 
 ## Run on Windows
 
-Install [64-bit Python 3.11 or 3.12](https://www.python.org/downloads/windows/), [Node.js 22.12+ with npm](https://nodejs.org/en/download), and the Windows runtime listed in the [TensorFlow installation guide](https://www.tensorflow.org/install/pip). On GitHub, copy the HTTPS repository URL from **Code**, run `git clone` with that URL, then open the cloned folder in PowerShell.
+Install [64-bit Python 3.11 or 3.12](https://www.python.org/downloads/windows/), [Node.js 22.12+ with npm](https://nodejs.org/en/download), and the Windows runtime listed in the [TensorFlow installation guide](https://www.tensorflow.org/install/pip). Open the clone in PowerShell.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
@@ -98,7 +98,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 
 The launcher prints the actual local URL, normally `http://127.0.0.1:8000/`. The API schema is available at `/docs`. Setup needs internet access to install dependencies. After setup, the application uses local files and the installed Windows CPU runtime.
 
-A fresh source clone shows models as unavailable until you import a trusted evaluated bundle. The trained weights and companion archives are currently private while redistribution rights are reviewed. Use your own exports from the training notebooks or a bundle provided directly by the maintainer. Verify the SHA-256 against the fingerprint supplied by the exporter when one is provided.
+A fresh source clone shows Keras models as unavailable until you import a trusted evaluated bundle. Use your own notebook exports or a private bundle supplied by the maintainer, and verify its SHA-256. The public FULL CNN ONNX asset runs in the browser edition.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\downloads\full-63a0a0dd0ce760a2-cumulative.zip
@@ -126,7 +126,7 @@ Run `.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app` and, in a secon
 
 ## Online edition
 
-The Windows edition runs genuine predictions with the original Keras models. A public inference deployment remains pending model distribution approval and end-to-end verification.
+The [Vercel demo](https://agrovision-ai-jade.vercel.app/) runs the optimized FULL Custom CNN in the browser with ONNX Runtime Web. Images stay on the device. QUICK and the transfer models appear in research analytics, with browser predictions available for the FULL CNN. The [model card](docs/FULL-CUSTOM-CNN-MODEL-CARD.md) covers parity and limitations, and the [model provenance](docs/MODEL_PROVENANCE.md) explains the separate CC BY-SA 3.0 release.
 
 ## Limitations and author
 

@@ -47,6 +47,8 @@ export function Detection({ experiment }: { experiment?: Experiment }) {
       return
     }
     if (!/\.(jpe?g|png)$/i.test(next.name) || next.size > 10 * 1024 * 1024) {
+      setFile(undefined)
+      setPreview('')
       setError('Choose a JPG or PNG image no larger than 10 MB.')
       return
     }
@@ -130,7 +132,7 @@ export function Detection({ experiment }: { experiment?: Experiment }) {
         <div className="section-heading"><div><h2>Analysis result</h2><p>Plant, condition and model confidence.</p></div><Cpu size={20} /></div>
         {!result ? <div className="result-empty">
           <div className="upload-icon">{busy ? <LoaderCircle size={26} className="spin" /> : <ScanLine size={27} />}</div>
-          <h3>{busy ? 'Processing image' : 'No analysis yet'}</h3><p>{busy ? 'The local API is working on your request.' : 'Select a leaf and an available model to view results here.'}</p>
+          <h3>{busy ? 'Processing image' : 'No analysis yet'}</h3><p>{busy ? (browserInference ? 'Your browser is preparing the model and image.' : 'The API is processing your request.') : 'Select a leaf and an available model to view results here.'}</p>
         </div> : <>
           <div className="result-head">
             <div><span className={`condition ${result.prediction.status}`}><CircleCheck size={15} />{result.prediction.status}</span>

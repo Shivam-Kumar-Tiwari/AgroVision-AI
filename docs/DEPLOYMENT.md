@@ -4,7 +4,7 @@
 
 The Windows Research Edition runs on loopback with all six evaluated QUICK and FULL Keras models in the private research workspace. The public source contains the frontend, API, tests, notebooks, and sanitized research analytics.
 
-The Vercel browser edition is configured for local preview while model redistribution rights are reviewed. The public production URL, API URL, and online latency are pending. The deployment build requires the authorized FULL Custom CNN asset before it produces a site.
+The [production site](https://agrovision-ai-jade.vercel.app/) runs on Vercel Hobby. The [GitHub repository](https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI) is public and connected to Vercel. The [v1.0.0 release](https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI/releases/tag/v1.0.0) carries the approved FULL Custom CNN ONNX, model card, attribution and checksums. Inference runs in the browser, so the deployment has no prediction API URL or inference server.
 
 [Hosting feasibility, measured footprints, and platform limits](CLOUD_FEASIBILITY.md)
 
@@ -24,7 +24,9 @@ flowchart LR
 
 The browser reads comparison and analytics from static QUICK and FULL research summaries, downloads the selected model on first use, and retains one active inference session. Image pixels stay on the visitor’s device. A single analysis runs at a time. Use HTTPS for any future hosted build. SHA-256 verification uses Web Crypto, which requires a secure context such as HTTPS or local loopback.
 
-The local preview prioritizes the optimized FULL Custom CNN. Other models display as unavailable until the preview has their approved and tested assets. Native ONNX parity was checked on 114 frozen FULL test images across 38 classes. The 26.01 ms in the research UI is the median measured Windows CPU time with image preparation. Browser forward time measures the ONNX session run. Transfer, preprocessing, initialization, and full request-to-result time need separate measurements.
+The hosted browser edition offers predictions from the optimized FULL Custom CNN. All six evaluated snapshots appear in the static research pages. Across 114 held-out images covering all 38 classes, the browser and Keras agreed on every top-1 and ordered top-three prediction. The largest probability difference was 4.77e-7.
+
+In a production Edge test, an uncached healthy apple prediction took 18.15 s from click to result, including the model and WebAssembly downloads, with 45.9 ms of model time. A subsequent potato early blight prediction took 125.6 ms from click to result, with 32.5 ms of model time. Both matched Keras. These measurements depend on the browser, device and connection. The 26.01 ms research figure uses the local Windows CPU protocol, including preprocessing.
 
 ## Build a private preview
 
@@ -67,10 +69,11 @@ Use the loopback URL shown by Vite. In Leaf Detection, choose **FULL**, select *
 | `VITE_API_BASE_URL` | Keep unset for same-origin Windows API requests and the browser edition. A deliberately separate API would need an HTTPS base ending in `/api`. |
 | `AGROVISION_API_PORT` | Changes the local Vite proxy target port. |
 | `AGROVISION_ARTIFACTS_DIR` | Overrides the FastAPI directory for imported research artifacts. |
+| `AGROVISION_RELEASE_CNN_SHA256` | Provisioned in Vercel Preview and Production. The build downloads the version-pinned GitHub release model and checks its byte length, SHA-256 and frozen class order. |
 
 `vercel.json` uses the repository root, the Vite framework preset, `npm --prefix frontend ci`, the guarded build, and `frontend/dist` output. Explicit SPA rewrites support the application pages on refresh. Store credentials in the account or a secret store. Frontend `VITE_` values are public.
 
-## Future publication, updates, and rollback
+## Updates and rollback
 
 ```mermaid
 flowchart LR
@@ -80,17 +83,16 @@ flowchart LR
     D --> E["Promote to production"]
 ```
 
-1. Confirm rights to redistribute the intended converted models. Browser-delivered files are downloadable by visitors. Confirm the current personal Vercel Hobby terms cover the project.
-2. Provision the approved assets outside Git history, with pinned SHA-256 values and class order. A stock public checkout lacks weights and the deployment guard rejects that build. Repeat local browser parity after any model update.
-3. Create a preview over HTTPS. Check each route and refresh, desktop and mobile sizes, healthy and diseased predictions, invalid and oversized images, unavailable-model handling, network targets, and browser errors. Turn off the local Windows API during the hosted check.
-4. Measure model transfer, cold and warm end-to-end prediction, and forward-only time on recorded devices. Add the verified GitHub release, Vercel URL, and deployed model list to the README after the checks pass.
-5. Use pull requests for updates, run CI, and promote a verified preview. Roll back Vercel to an earlier verified deployment if a regression occurs. Roll back the Windows default with `python -m backend.app.import_bundle --select quick-57dd22e00b33561e` from the project virtual environment.
+1. Use a pull request for changes and check CI and the Vercel preview before merging to `main`.
+2. For model updates, verify rights, record the artifact and class map, run browser parity, publish a new versioned asset and update the pinned build configuration. Browser-delivered files are downloadable by visitors.
+3. Check direct routes and refresh, desktop and mobile layouts, genuine predictions, invalid and oversized uploads, inactive models and network targets. Measure cold and warm page-to-prediction time separately from model time.
+4. Roll back Vercel to an earlier verified deployment if a regression occurs. Roll back the Windows default with `python -m backend.app.import_bundle --select quick-57dd22e00b33561e` from the project virtual environment.
 
 [Vercel Git deployments](https://vercel.com/docs/git) · [Project configuration](https://vercel.com/docs/project-configuration) · [Rollback](https://vercel.com/docs/deployments/rollback)
 
 ## Cost and troubleshooting
 
-The local preview uses existing device resources and incurs **$0 hosting cost**. The contemplated static Vercel edition targets **$0** within eligible Hobby usage. Serving ONNX and WebAssembly files consumes static transfer quota. Inference uses each visitor’s CPU and memory. [Vercel Hobby](https://vercel.com/docs/plans/hobby)
+The public GitHub repository and Vercel Hobby site use free hosting. The project uses no paid compute, storage add-on, inference service or domain. Serving ONNX and WebAssembly files consumes Hobby transfer quota. Inference uses each visitor’s CPU and memory. [Vercel Hobby](https://vercel.com/docs/plans/hobby)
 
 | Symptom | Recovery |
 | --- | --- |
