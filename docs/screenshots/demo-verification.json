@@ -1,0 +1,273 @@
+{
+  "experiment_id": "full-63a0a0dd0ce760a2",
+  "browser": "Chromium",
+  "offline_assets": true,
+  "model_prediction": {
+    "expected": "Tomato___Early_blight",
+    "model_id": "custom_cnn",
+    "model_name": "Optimized Custom CNN",
+    "experiment_id": "full-63a0a0dd0ce760a2",
+    "prediction": {
+      "class_id": "Tomato___Early_blight",
+      "species": "Tomato",
+      "disease": "Early blight",
+      "status": "diseased",
+      "confidence": 0.9982762336730957
+    },
+    "top_predictions": [
+      {
+        "class_id": "Tomato___Early_blight",
+        "species": "Tomato",
+        "disease": "Early blight",
+        "status": "diseased",
+        "confidence": 0.9982762336730957
+      },
+      {
+        "class_id": "Tomato___Septoria_leaf_spot",
+        "species": "Tomato",
+        "disease": "Septoria leaf spot",
+        "status": "diseased",
+        "confidence": 0.0016818235162645578
+      },
+      {
+        "class_id": "Potato___Early_blight",
+        "species": "Potato",
+        "disease": "Early blight",
+        "status": "diseased",
+        "confidence": 0.00004098918361705728
+      }
+    ],
+    "inference_ms": 39.77,
+    "warning": null
+  },
+  "predictions": [
+    {
+      "expected": "Tomato___Early_blight",
+      "model_id": "mobilenetv2",
+      "model_name": "MobileNetV2",
+      "experiment_id": "full-63a0a0dd0ce760a2",
+      "prediction": {
+        "class_id": "Tomato___Early_blight",
+        "species": "Tomato",
+        "disease": "Early blight",
+        "status": "diseased",
+        "confidence": 0.9635394215583801
+      },
+      "top_predictions": [
+        {
+          "class_id": "Tomato___Early_blight",
+          "species": "Tomato",
+          "disease": "Early blight",
+          "status": "diseased",
+          "confidence": 0.9635394215583801
+        },
+        {
+          "class_id": "Tomato___Late_blight",
+          "species": "Tomato",
+          "disease": "Late blight",
+          "status": "diseased",
+          "confidence": 0.036125730723142624
+        },
+        {
+          "class_id": "Tomato___Target_Spot",
+          "species": "Tomato",
+          "disease": "Target spot",
+          "status": "diseased",
+          "confidence": 0.00033067521871998906
+        }
+      ],
+      "inference_ms": 176.37,
+      "warning": null
+    },
+    {
+      "expected": "Tomato___Early_blight",
+      "model_id": "custom_cnn",
+      "model_name": "Optimized Custom CNN",
+      "experiment_id": "full-63a0a0dd0ce760a2",
+      "prediction": {
+        "class_id": "Tomato___Early_blight",
+        "species": "Tomato",
+        "disease": "Early blight",
+        "status": "diseased",
+        "confidence": 0.9982762336730957
+      },
+      "top_predictions": [
+        {
+          "class_id": "Tomato___Early_blight",
+          "species": "Tomato",
+          "disease": "Early blight",
+          "status": "diseased",
+          "confidence": 0.9982762336730957
+        },
+        {
+          "class_id": "Tomato___Septoria_leaf_spot",
+          "species": "Tomato",
+          "disease": "Septoria leaf spot",
+          "status": "diseased",
+          "confidence": 0.0016818235162645578
+        },
+        {
+          "class_id": "Potato___Early_blight",
+          "species": "Potato",
+          "disease": "Early blight",
+          "status": "diseased",
+          "confidence": 0.00004098918361705728
+        }
+      ],
+      "inference_ms": 39.77,
+      "warning": null
+    },
+    {
+      "expected": "Tomato___Early_blight",
+      "model_id": "resnet50",
+      "model_name": "ResNet50",
+      "experiment_id": "full-63a0a0dd0ce760a2",
+      "prediction": {
+        "class_id": "Tomato___Early_blight",
+        "species": "Tomato",
+        "disease": "Early blight",
+        "status": "diseased",
+        "confidence": 0.999679684638977
+      },
+      "top_predictions": [
+        {
+          "class_id": "Tomato___Early_blight",
+          "species": "Tomato",
+          "disease": "Early blight",
+          "status": "diseased",
+          "confidence": 0.999679684638977
+        },
+        {
+          "class_id": "Tomato___Late_blight",
+          "species": "Tomato",
+          "disease": "Late blight",
+          "status": "diseased",
+          "confidence": 0.00014606693002860993
+        },
+        {
+          "class_id": "Tomato___Target_Spot",
+          "species": "Tomato",
+          "disease": "Target spot",
+          "status": "diseased",
+          "confidence": 0.00012717253412120044
+        }
+      ],
+      "inference_ms": 226.77,
+      "warning": null
+    },
+    {
+      "expected": "Tomato___Early_blight",
+      "model_id": "mobilenetv2",
+      "model_name": "MobileNetV2",
+      "experiment_id": "quick-57dd22e00b33561e",
+      "prediction": {
+        "class_id": "Tomato___Early_blight",
+        "species": "Tomato",
+        "disease": "Early blight",
+        "status": "diseased",
+        "confidence": 0.3407556414604187
+      },
+      "top_predictions": [
+        {
+          "class_id": "Tomato___Early_blight",
+          "species": "Tomato",
+          "disease": "Early blight",
+          "status": "diseased",
+          "confidence": 0.3407556414604187
+        },
+        {
+          "class_id": "Tomato___Late_blight",
+          "species": "Tomato",
+          "disease": "Late blight",
+          "status": "diseased",
+          "confidence": 0.2820664942264557
+        },
+        {
+          "class_id": "Tomato___Leaf_Mold",
+          "species": "Tomato",
+          "disease": "Leaf mold",
+          "status": "diseased",
+          "confidence": 0.18226440250873566
+        }
+      ],
+      "inference_ms": 111.67,
+      "warning": "Low confidence. Check the image and seek an independent assessment."
+    },
+    {
+      "expected": "Tomato___Early_blight",
+      "model_id": "custom_cnn",
+      "model_name": "Optimized Custom CNN",
+      "experiment_id": "quick-57dd22e00b33561e",
+      "prediction": {
+        "class_id": "Tomato___Early_blight",
+        "species": "Tomato",
+        "disease": "Early blight",
+        "status": "diseased",
+        "confidence": 0.9895831346511841
+      },
+      "top_predictions": [
+        {
+          "class_id": "Tomato___Early_blight",
+          "species": "Tomato",
+          "disease": "Early blight",
+          "status": "diseased",
+          "confidence": 0.9895831346511841
+        },
+        {
+          "class_id": "Potato___Early_blight",
+          "species": "Potato",
+          "disease": "Early blight",
+          "status": "diseased",
+          "confidence": 0.006766720674932003
+        },
+        {
+          "class_id": "Tomato___Septoria_leaf_spot",
+          "species": "Tomato",
+          "disease": "Septoria leaf spot",
+          "status": "diseased",
+          "confidence": 0.003587679471820593
+        }
+      ],
+      "inference_ms": 31.5,
+      "warning": null
+    },
+    {
+      "expected": "Tomato___Early_blight",
+      "model_id": "resnet50",
+      "model_name": "ResNet50",
+      "experiment_id": "quick-57dd22e00b33561e",
+      "prediction": {
+        "class_id": "Tomato___Early_blight",
+        "species": "Tomato",
+        "disease": "Early blight",
+        "status": "diseased",
+        "confidence": 0.9189369678497314
+      },
+      "top_predictions": [
+        {
+          "class_id": "Tomato___Early_blight",
+          "species": "Tomato",
+          "disease": "Early blight",
+          "status": "diseased",
+          "confidence": 0.9189369678497314
+        },
+        {
+          "class_id": "Tomato___Target_Spot",
+          "species": "Tomato",
+          "disease": "Target spot",
+          "status": "diseased",
+          "confidence": 0.03231103718280792
+        },
+        {
+          "class_id": "Pepper,_bell___Bacterial_spot",
+          "species": "Bell pepper",
+          "disease": "Bacterial spot",
+          "status": "diseased",
+          "confidence": 0.03208881616592407
+        }
+      ],
+      "inference_ms": 194.66,
+      "warning": null
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+-r ../backend/requirements.txt
+scikit-learn==1.7.2
+matplotlib==3.10.7
+ipython==9.6.0

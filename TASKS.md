@@ -1,0 +1,45 @@
+# Project checkpoint
+
+- [x] Workspace and proposal audited. Workspace contained the bundled Python 3.12 virtual environment. Git is available. Bundled Node 24 is available.
+- [x] Built the self-contained Colab notebook and compiled all Python cells.
+- [x] Acquired Kaggle source archive. Its color directory contains 54,305 files in 38 classes before validation.
+- [x] Corrected the archive filename normalization. In the frozen Quick split, 7,886 selected images match an official leaf identifier.
+- [x] Trained six MobileNetV2 epochs and imported `quick-57dd22e00b33561e` from the CPU Quick fallback. The 1,686-image test set yielded 92.65% accuracy and 92.66% macro F1 across 38 classes.
+- [x] Exported `deliverables/AgroVision_AI_MobileNetV2_Quick.zip` and verified its real CPU load, predictions, class mapping, probability scores and local timing.
+- [x] FastAPI passed all 14 tests after import. TypeScript, lint and the Vite production build completed successfully.
+- [x] Chromium verified the missing-model state, responsive navigation, library search and real held-out tomato early blight prediction with external requests blocked.
+- [x] Wrote the academic report source, architecture, demonstration guide and 55 viva questions.
+- [x] Generated and rendered the 28-page Word/PDF report and 16-slide editable PowerPoint. Verified the contents page, screenshots, measured figures, slide chart and native file opening.
+- [x] Imported the measured Tesla T4 Custom CNN and ResNet50 exports. Checked every Phase 1 artifact hash and the original 38-class order. The three metrics files correspond to the same 1,686 held-out rows and verified class supports.
+- [x] Backed up the Phase 1 application, active artifacts and academic deliverables in `backups/AgroVision_Phase1_20261126-174440.zip`.
+- [x] Packaged the Phase 2 T4 notebook and handoff ZIP with the frozen split, class order, training configuration and preserved MobileNetV2 baseline.
+- [x] Benchmarked MobileNetV2, Custom CNN and ResNet50 on one Windows CPU. Median/p95 times in milliseconds were 131.86/201.91, 16.83/20.50 and 208.81/237.03.
+- [x] Updated comparison, analytics, the 29-page report, PDF, editable slides, demo guide and 61 viva questions with measured results. Restored and regression-tested the Colab JSON writer.
+- [x] Verified the startup bootstrap path, frontend type checking, lint, production build, 15 backend tests and browser predictions for all three models with external requests blocked.
+- [x] Submission packaging includes the built frontend, active models and results, editable sources, one-click launcher and academic files.
+- [x] Added Shivam Kumar’s academic details to the About page, Word report, PDF and PowerPoint title slide. The personalized submission uses the frozen experiment artifacts and rebuilt frontend.
+- [x] Implemented analytics and searchable library for all 38 benchmark classes.
+- [x] Diagnosed the Phase 2 CNN and prepared the separate Phase 3 notebook and seed kit. Original CNN weights, reports and CPU benchmark have a separate baseline backup.
+- [x] Copied the Phase 3 files to Downloads. Verified all 11,227 frozen RGB hashes, optimizer-state recovery, float32 model shapes and cumulative import compatibility without local fitting.
+- [x] Verified the Colab Phase 3 cumulative ZIP in isolation, including all 11,227 image hashes and the unchanged MobileNetV2 and ResNet50 weights. Activated the four-block CNN after validation accuracy improved from 39.38% to 94.72%. Test accuracy and macro F1 reached 93.36% and 93.48%.
+- [x] Archived the original CNN and prior personalized submission. Benchmarked the three active models with the same CPU protocol. The optimized CNN recorded 32.00 ms median and 40.05 ms p95.
+- [x] Updated the app and academic deliverables with separately labeled original and optimized CNN results. Passed 16 backend tests, TypeScript, lint, Vite build and offline Chromium predictions for all three active models.
+- [x] Verified the personalized Phase 3 submission ZIP and its 146 entries. Its extracted copy passed Windows bootstrap and offline browser predictions. Copied the ZIP, Word, PDF and PowerPoint to Downloads and opened File Explorer.
+- [x] Fixed clean Windows PowerShell startup by replacing pip warning-based detection with pinned package checks and explicit install exit codes. Verified a clean extraction, an index-disabled restart and predictions from all three models. Patched the existing Downloads copy and replaced the ZIP.
+- [x] Backed up the working QUICK deployment, original CNN, source and academic deliverables in `backups/AgroVision_Pre_Phase4_QUICK.zip`. Verified archive CRC and model and submission hashes.
+- [x] Audited all 54,305 downloaded color files. Froze `full-63a0a0dd0ce760a2` with 54,284 unique images, 38 classes, 14 species and all 11,227 QUICK assignments. The train/validation/test counts are 37,352/8,435/8,497. The FULL test includes 1,686 shared QUICK images and 1,743 images from 355 documented groups absent from QUICK.
+- [x] Implemented the Phase 4 Colab kit, including streaming RGB input, resumable per-model checkpoints, frozen-head and upper-block transfer stages, validation-only selection, paired evaluation and versioned exports. Validated all 17 notebook sections and kit checksums.
+- [x] Passed three Phase 4 checks covering deduplication and grouped allocation, mixed-precision optimizer recovery after checkpoint damage, and serialization, export and isolated backend inference for all three architecture fixtures. The only local fitting used the tiny recovery fixture.
+- [x] Copied the Phase 4 notebook and 103,219,524-byte companion ZIP to Downloads, verified both copy hashes and opened File Explorer.
+- [x] Saved the verified rollback archive `backups/AgroVision_Pre_FULL_Integration_QUICK.zip` before integration. The earlier backups and corrected launcher were preserved.
+- [x] Verified the three Colab exports against their manifests and all 54,284 source RGB hashes. Reproduced test metrics and paired bootstrap intervals from archived predictions. Merged and staged `full-63a0a0dd0ce760a2-cumulative.zip` with all original model and metric bytes.
+- [x] Benchmarked all six evaluated models with matched images and thread settings. FULL CNN, MobileNetV2 and ResNet50 recorded 98.27%, 97.93% and 97.89% test accuracy. FULL CNN led on local CPU latency, with 26.01 ms median and 27.18 ms p95.
+- [x] Registered QUICK and FULL with a verified QUICK fallback and selected FULL as the default. Browser verification covered all six models, experiment switching, responsive navigation, analytics and student information with external requests blocked.
+- [x] Verified backend tests, frontend type checking, lint and the Vite production build. Rendered the final 35-page report with its verified contents, 22 editable slides with working chart data, 90-question viva guide and one-page revision sheet.
+- [x] Verified the 236-file FULL submission ZIP and 128 artifact hashes. A fresh extraction in a path with spaces installed the pinned dependencies through Windows PowerShell 5.1 and handled an occupied port. `Start_AgroVision.cmd` then restarted with the pip index disabled. The extracted release passed six real API predictions, six browser predictions, responsive research pages and QUICK rollback.
+- [x] Copied the final submission ZIP, cumulative FULL artifact ZIP, Word/PDF report, PowerPoint, viva document and revision sheet to Windows Downloads. Verified all seven copy hashes and opened File Explorer.
+- [x] Completed the separate 19-slide Minor Project Review II presentation in the university template. The deck includes the real early blight prediction, FULL results and shared-test CNN comparison.
+- [x] Repaired workspace startup after the virtual environment lost its base Python (exit 103). The launcher probes the interpreter and backs up a broken environment before rebuilding it. Verified the clean Python 3.11.9 installation from cached wheels, the live homepage, and predictions for all three FULL models.
+- [x] Prepared a GitHub source archive with Windows setup, CI, a source README and separate release asset checksums. Updated the frontend lockfile and verified zero npm advisories, the production build and all 18 backend tests with the installed model snapshots.
+- [ ] Optional Grad-CAM and independent field validation remain future work.
+- [ ] Optional scan history deferred.

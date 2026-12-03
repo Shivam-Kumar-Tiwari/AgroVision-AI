@@ -1,0 +1,14 @@
+.git
+.cache
+.venv
+.pytest_cache
+**/__pycache__
+frontend/node_modules
+frontend/dist
+frontend/public/private-models
+artifacts
+backups
+deliverables
+.env.local
+**/.env.local
+.vercel

@@ -1,0 +1,382 @@
+[
+  {
+    "class_id": "Apple___Apple_scab",
+    "species": "Apple",
+    "disease": "Apple scab",
+    "status": "diseased",
+    "description": "Apple scab is the PlantVillage label for this apple class.",
+    "symptoms": "Olive-green spots may darken and take on a velvety surface.",
+    "prevention": "Choose scab-resistant cultivars and collect affected fallen leaves.",
+    "source": "https://hgic.clemson.edu/factsheet/apple-crabapple-diseases/"
+  },
+  {
+    "class_id": "Apple___Black_rot",
+    "species": "Apple",
+    "disease": "Black rot",
+    "status": "diseased",
+    "description": "Black rot is the PlantVillage label for this apple class.",
+    "symptoms": "Leaf spots often have a purple edge and tan center.",
+    "prevention": "Remove mummified fruit and dead wood from the orchard.",
+    "source": "https://hgic.clemson.edu/factsheet/apple-crabapple-diseases/"
+  },
+  {
+    "class_id": "Apple___Cedar_apple_rust",
+    "species": "Apple",
+    "disease": "Cedar apple rust",
+    "status": "diseased",
+    "description": "Cedar apple rust is the PlantVillage label for this apple class.",
+    "symptoms": "Bright yellow to orange spots can develop on the upper leaf surface.",
+    "prevention": "Consider resistant cultivars and scout new leaves in spring.",
+    "source": "https://hgic.clemson.edu/factsheet/apple-crabapple-diseases/"
+  },
+  {
+    "class_id": "Apple___healthy",
+    "species": "Apple",
+    "disease": "Healthy",
+    "status": "healthy",
+    "description": "Healthy apple leaf category in PlantVillage.",
+    "symptoms": "Leaves in this class show no obvious signs of the conditions covered by the benchmark.",
+    "prevention": "Continue routine crop monitoring and inspect new symptoms if they appear.",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset"
+  },
+  {
+    "class_id": "Blueberry___healthy",
+    "species": "Blueberry",
+    "disease": "Healthy",
+    "status": "healthy",
+    "description": "Healthy blueberry leaf category in PlantVillage.",
+    "symptoms": "Leaves in this class show no obvious signs of the conditions covered by the benchmark.",
+    "prevention": "Continue routine crop monitoring and inspect new symptoms if they appear.",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset"
+  },
+  {
+    "class_id": "Cherry_(including_sour)___Powdery_mildew",
+    "species": "Cherry",
+    "disease": "Powdery mildew",
+    "status": "diseased",
+    "description": "Powdery mildew is the PlantVillage label for this cherry class.",
+    "symptoms": "A white powdery coating may appear on leaves, with curling on young growth.",
+    "prevention": "Monitor new growth and maintain airflow through the canopy.",
+    "source": "https://ipm.ucanr.edu/agriculture/cherry/"
+  },
+  {
+    "class_id": "Cherry_(including_sour)___healthy",
+    "species": "Cherry",
+    "disease": "Healthy",
+    "status": "healthy",
+    "description": "Healthy cherry leaf category in PlantVillage.",
+    "symptoms": "Leaves in this class show no obvious signs of the conditions covered by the benchmark.",
+    "prevention": "Continue routine crop monitoring and inspect new symptoms if they appear.",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset"
+  },
+  {
+    "class_id": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "species": "Maize",
+    "disease": "Gray leaf spot",
+    "status": "diseased",
+    "description": "Gray leaf spot is the PlantVillage label for this maize class.",
+    "symptoms": "Tan to gray rectangular lesions are bounded by leaf veins.",
+    "prevention": "Use tolerant hybrids and consider crop rotation where disease recurs.",
+    "source": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/sweet-corn-diseases-and-control-measures/"
+  },
+  {
+    "class_id": "Corn_(maize)___Common_rust_",
+    "species": "Maize",
+    "disease": "Common rust",
+    "status": "diseased",
+    "description": "Common rust is the PlantVillage label for this maize class.",
+    "symptoms": "Reddish-brown powdery pustules may develop on both sides of the leaf.",
+    "prevention": "Scout susceptible hybrids and choose resistant material where available.",
+    "source": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/sweet-corn-diseases-and-control-measures/"
+  },
+  {
+    "class_id": "Corn_(maize)___Northern_Leaf_Blight",
+    "species": "Maize",
+    "disease": "Northern leaf blight",
+    "status": "diseased",
+    "description": "Northern leaf blight is the PlantVillage label for this maize class.",
+    "symptoms": "Long cigar-shaped gray-green to tan lesions develop on the leaf blade.",
+    "prevention": "Choose resistant hybrids and manage crop residue where appropriate.",
+    "source": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/sweet-corn-diseases-and-control-measures/"
+  },
+  {
+    "class_id": "Corn_(maize)___healthy",
+    "species": "Maize",
+    "disease": "Healthy",
+    "status": "healthy",
+    "description": "Healthy maize leaf category in PlantVillage.",
+    "symptoms": "Leaves in this class show no obvious signs of the conditions covered by the benchmark.",
+    "prevention": "Continue routine crop monitoring and inspect new symptoms if they appear.",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset"
+  },
+  {
+    "class_id": "Grape___Black_rot",
+    "species": "Grape",
+    "disease": "Black rot",
+    "status": "diseased",
+    "description": "Black rot is the PlantVillage label for this grape class.",
+    "symptoms": "Tan leaf spots with dark margins may contain tiny black dots.",
+    "prevention": "Remove infected fruit mummies and improve canopy airflow.",
+    "source": "https://www.arec.vaes.vt.edu/content/dam/arec_vaes_vt_edu/alson-h-smith/grapes/pathology/extension/factsheets/black-rot.pdf"
+  },
+  {
+    "class_id": "Grape___Esca_(Black_Measles)",
+    "species": "Grape",
+    "disease": "Esca (black measles)",
+    "status": "diseased",
+    "description": "Esca (black measles) is the PlantVillage label for this grape class.",
+    "symptoms": "Yellow or reddish bands and brown tissue between veins can create a striped pattern.",
+    "prevention": "Inspect affected vines with a regional specialist, including the trunk and cordons.",
+    "source": "https://ipm.ucanr.edu/agriculture/grape/"
+  },
+  {
+    "class_id": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "species": "Grape",
+    "disease": "Leaf blight (Isariopsis leaf spot)",
+    "status": "diseased",
+    "description": "Leaf blight (Isariopsis leaf spot) is the PlantVillage label for this grape class.",
+    "symptoms": "Dark leaf lesions may expand and merge. Several grape disorders can cause similar spots.",
+    "prevention": "Monitor foliage, maintain airflow and seek local diagnostic guidance if symptoms spread.",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset"
+  },
+  {
+    "class_id": "Grape___healthy",
+    "species": "Grape",
+    "disease": "Healthy",
+    "status": "healthy",
+    "description": "Healthy grape leaf category in PlantVillage.",
+    "symptoms": "Leaves in this class show no obvious signs of the conditions covered by the benchmark.",
+    "prevention": "Continue routine crop monitoring and inspect new symptoms if they appear.",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset"
+  },
+  {
+    "class_id": "Orange___Haunglongbing_(Citrus_greening)",
+    "species": "Orange",
+    "disease": "Huanglongbing (citrus greening)",
+    "status": "diseased",
+    "description": "Huanglongbing (citrus greening) is the PlantVillage label for this orange class.",
+    "symptoms": "Leaves can show uneven, asymmetrical yellow mottling across the midrib.",
+    "prevention": "Use inspected nursery stock and follow local guidance for reporting suspicious citrus plants.",
+    "source": "https://ipm.ucanr.edu/agriculture/citrus/"
+  },
+  {
+    "class_id": "Peach___Bacterial_spot",
+    "species": "Peach",
+    "disease": "Bacterial spot",
+    "status": "diseased",
+    "description": "Bacterial spot is the PlantVillage label for this peach class.",
+    "symptoms": "Small water-soaked spots may darken and drop out, leaving holes.",
+    "prevention": "Choose tolerant cultivars where available and monitor foliage after wet periods.",
+    "source": "https://ipm.ucanr.edu/agriculture/peach/"
+  },
+  {
+    "class_id": "Peach___healthy",
+    "species": "Peach",
+    "disease": "Healthy",
+    "status": "healthy",
+    "description": "Healthy peach leaf category in PlantVillage.",
+    "symptoms": "Leaves in this class show no obvious signs of the conditions covered by the benchmark.",
+    "prevention": "Continue routine crop monitoring and inspect new symptoms if they appear.",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset"
+  },
+  {
+    "class_id": "Pepper,_bell___Bacterial_spot",
+    "species": "Bell pepper",
+    "disease": "Bacterial spot",
+    "status": "diseased",
+    "description": "Bacterial spot is the PlantVillage label for this bell pepper class.",
+    "symptoms": "Water-soaked leaf spots can turn dark brown and coalesce.",
+    "prevention": "Start with healthy seed or transplants and avoid splashing irrigation water.",
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper"
+  },
+  {
+    "class_id": "Pepper,_bell___healthy",
+    "species": "Bell pepper",
+    "disease": "Healthy",
+    "status": "healthy",
+    "description": "Healthy bell pepper leaf category in PlantVillage.",
+    "symptoms": "Leaves in this class show no obvious signs of the conditions covered by the benchmark.",
+    "prevention": "Continue routine crop monitoring and inspect new symptoms if they appear.",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset"
+  },
+  {
+    "class_id": "Potato___Early_blight",
+    "species": "Potato",
+    "disease": "Early blight",
+    "status": "diseased",
+    "description": "Early blight is the PlantVillage label for this potato class.",
+    "symptoms": "Brown spots often have concentric rings and first occur on older foliage.",
+    "prevention": "Rotate crops and avoid prolonged leaf wetness where practical.",
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+  },
+  {
+    "class_id": "Potato___Late_blight",
+    "species": "Potato",
+    "disease": "Late blight",
+    "status": "diseased",
+    "description": "Late blight is the PlantVillage label for this potato class.",
+    "symptoms": "Irregular water-soaked lesions can turn brown. Pale growth may appear at lesion edges in humid conditions.",
+    "prevention": "Use certified seed potatoes and report suspected outbreaks to a local extension service.",
+    "source": "https://ipm.ucanr.edu/agriculture/potato/"
+  },
+  {
+    "class_id": "Potato___healthy",
+    "species": "Potato",
+    "disease": "Healthy",
+    "status": "healthy",
+    "description": "Healthy potato leaf category in PlantVillage.",
+    "symptoms": "Leaves in this class show no obvious signs of the conditions covered by the benchmark.",
+    "prevention": "Continue routine crop monitoring and inspect new symptoms if they appear.",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset"
+  },
+  {
+    "class_id": "Raspberry___healthy",
+    "species": "Raspberry",
+    "disease": "Healthy",
+    "status": "healthy",
+    "description": "Healthy raspberry leaf category in PlantVillage.",
+    "symptoms": "Leaves in this class show no obvious signs of the conditions covered by the benchmark.",
+    "prevention": "Continue routine crop monitoring and inspect new symptoms if they appear.",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset"
+  },
+  {
+    "class_id": "Soybean___healthy",
+    "species": "Soybean",
+    "disease": "Healthy",
+    "status": "healthy",
+    "description": "Healthy soybean leaf category in PlantVillage.",
+    "symptoms": "Leaves in this class show no obvious signs of the conditions covered by the benchmark.",
+    "prevention": "Continue routine crop monitoring and inspect new symptoms if they appear.",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset"
+  },
+  {
+    "class_id": "Squash___Powdery_mildew",
+    "species": "Squash",
+    "disease": "Powdery mildew",
+    "status": "diseased",
+    "description": "Powdery mildew is the PlantVillage label for this squash class.",
+    "symptoms": "White powdery patches often appear on older leaves and spread over the surface.",
+    "prevention": "Choose resistant cultivars and space plants to improve airflow.",
+    "source": "https://ipm.ucanr.edu/agriculture/cucurbits/"
+  },
+  {
+    "class_id": "Strawberry___Leaf_scorch",
+    "species": "Strawberry",
+    "disease": "Leaf scorch",
+    "status": "diseased",
+    "description": "Leaf scorch is the PlantVillage label for this strawberry class.",
+    "symptoms": "Small purple blotches may join, with red or brown tissue between lesions.",
+    "prevention": "Use healthy planting material and remove severely affected foliage where appropriate.",
+    "source": "https://ask.ifas.ufl.edu/publication/pp359"
+  },
+  {
+    "class_id": "Strawberry___healthy",
+    "species": "Strawberry",
+    "disease": "Healthy",
+    "status": "healthy",
+    "description": "Healthy strawberry leaf category in PlantVillage.",
+    "symptoms": "Leaves in this class show no obvious signs of the conditions covered by the benchmark.",
+    "prevention": "Continue routine crop monitoring and inspect new symptoms if they appear.",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset"
+  },
+  {
+    "class_id": "Tomato___Bacterial_spot",
+    "species": "Tomato",
+    "disease": "Bacterial spot",
+    "status": "diseased",
+    "description": "Bacterial spot is the PlantVillage label for this tomato class.",
+    "symptoms": "Small water-soaked spots may darken and develop yellow margins.",
+    "prevention": "Use healthy seed or transplants and keep foliage dry when practical.",
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper"
+  },
+  {
+    "class_id": "Tomato___Early_blight",
+    "species": "Tomato",
+    "disease": "Early blight",
+    "status": "diseased",
+    "description": "Early blight is the PlantVillage label for this tomato class.",
+    "symptoms": "Older leaves often develop brown target-like spots with concentric rings.",
+    "prevention": "Rotate crops and reduce soil splash with mulch.",
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato"
+  },
+  {
+    "class_id": "Tomato___Late_blight",
+    "species": "Tomato",
+    "disease": "Late blight",
+    "status": "diseased",
+    "description": "Late blight is the PlantVillage label for this tomato class.",
+    "symptoms": "Large irregular water-soaked patches can rapidly brown in cool, wet conditions.",
+    "prevention": "Inspect plants frequently in wet conditions and seek regional extension advice promptly.",
+    "source": "https://ipm.ucanr.edu/agriculture/tomato/"
+  },
+  {
+    "class_id": "Tomato___Leaf_Mold",
+    "species": "Tomato",
+    "disease": "Leaf mold",
+    "status": "diseased",
+    "description": "Leaf mold is the PlantVillage label for this tomato class.",
+    "symptoms": "Pale yellow patches above may correspond to olive-brown growth below.",
+    "prevention": "Improve ventilation and reduce sustained humidity in protected growing areas.",
+    "source": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold"
+  },
+  {
+    "class_id": "Tomato___Septoria_leaf_spot",
+    "species": "Tomato",
+    "disease": "Septoria leaf spot",
+    "status": "diseased",
+    "description": "Septoria leaf spot is the PlantVillage label for this tomato class.",
+    "symptoms": "Numerous small spots may have tan centers and tiny dark dots.",
+    "prevention": "Rotate crops, use mulch and water near the base of the plant.",
+    "source": "https://apps.extension.umn.edu/garden/diagnose/plant/vegetable/tomato/leavesspots.html"
+  },
+  {
+    "class_id": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "species": "Tomato",
+    "disease": "Two-spotted spider mite injury",
+    "status": "diseased",
+    "description": "Two-spotted spider mite injury is the PlantVillage label for this tomato class.",
+    "symptoms": "Fine pale stippling and webbing can appear, often on leaf undersides.",
+    "prevention": "Inspect leaf undersides and limit plant water stress where practical.",
+    "source": "https://ipm.ucanr.edu/agriculture/tomato/"
+  },
+  {
+    "class_id": "Tomato___Target_Spot",
+    "species": "Tomato",
+    "disease": "Target spot",
+    "status": "diseased",
+    "description": "Target spot is the PlantVillage label for this tomato class.",
+    "symptoms": "Brown lesions may develop rings and merge into larger dead areas.",
+    "prevention": "Improve airflow and minimize prolonged leaf wetness.",
+    "source": "https://ask.ifas.ufl.edu/publication/pp351"
+  },
+  {
+    "class_id": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "species": "Tomato",
+    "disease": "Tomato yellow leaf curl virus",
+    "status": "diseased",
+    "description": "Tomato yellow leaf curl virus is the PlantVillage label for this tomato class.",
+    "symptoms": "Young leaves may become small, curl upward and develop yellow edges.",
+    "prevention": "Inspect transplants and monitor whiteflies under local extension guidance.",
+    "source": "https://ask.ifas.ufl.edu/publication/in1430"
+  },
+  {
+    "class_id": "Tomato___Tomato_mosaic_virus",
+    "species": "Tomato",
+    "disease": "Tomato mosaic virus",
+    "status": "diseased",
+    "description": "Tomato mosaic virus is the PlantVillage label for this tomato class.",
+    "symptoms": "Leaves may show alternating light and dark green patches and abnormal growth.",
+    "prevention": "Use clean planting material and clean tools before handling other plants.",
+    "source": "https://www.extension.umd.edu/resource/viruses-vegetables"
+  },
+  {
+    "class_id": "Tomato___healthy",
+    "species": "Tomato",
+    "disease": "Healthy",
+    "status": "healthy",
+    "description": "Healthy tomato leaf category in PlantVillage.",
+    "symptoms": "Leaves in this class show no obvious signs of the conditions covered by the benchmark.",
+    "prevention": "Continue routine crop monitoring and inspect new symptoms if they appear.",
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset"
+  }
+]

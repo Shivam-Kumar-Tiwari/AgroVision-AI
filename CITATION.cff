@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you build on this project, please cite the software and the underlying PlantVillage research."
+title: "AgroVision AI: Deep Learning Based Plant Disease Detection Using Leaf Images"
+type: software
+authors:
+  - given-names: Shivam
+    family-names: Kumar
+    affiliation: Dev Bhoomi Uttarakhand University
+abstract: "Research application and reproducible PlantVillage experiments comparing a custom convolutional network, MobileNetV2, and ResNet50."
+keywords:
+  - plant disease classification
+  - PlantVillage
+  - computer vision
+  - convolutional neural networks
+references:
+  - type: article
+    authors:
+      - family-names: Mohanty
+        given-names: Sharada Prasanna
+      - family-names: Hughes
+        given-names: David P.
+      - family-names: Salathé
+        given-names: Marcel
+    title: Using Deep Learning for Image-Based Plant Disease Detection
+    journal: Frontiers in Plant Science
+    year: 2016
+    doi: 10.3389/fpls.2016.01419
