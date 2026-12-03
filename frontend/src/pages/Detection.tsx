@@ -122,6 +122,8 @@ export function Detection({ experiment }: { experiment?: Experiment }) {
             {models.data?.map((model) => <option key={model.id} value={model.id} disabled={!available.includes(model)}>{model.name}{!available.includes(model) ? ' · unavailable' : ''}</option>)}
           </select>
         </label>
+        {browserInference && models.data?.filter((model) => !available.includes(model) && model.message).map((model) =>
+          <p className="notice" key={model.id}><strong>{model.name}</strong> {model.message}</p>)}
         {!models.loading && !available.length && <p className="notice">{models.error ?? 'Import an evaluated model to enable analysis.'} <Link to="/about">Model setup</Link></p>}
         {error && <p className="notice error" role="alert"><AlertTriangle size={16} />{error}</p>}
         <button type="button" className="button primary full" onClick={() => void analyze()} disabled={!file || !modelId || busy}>

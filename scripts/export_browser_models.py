@@ -71,7 +71,7 @@ def predict_all(keras, session, pixels):
     return reference, candidate, keras_seconds, perf_counter() - started
 
 
-def export_one(bundle, experiment, model_id, classes, rows, pixels, output):
+def export_one(bundle, experiment, model_id, classes, rows, pixels, output, existing):
     original = bundle / "models" / model_id / "model.keras"
     expected = read_json(bundle / "manifest.json")["files"][original.relative_to(bundle).as_posix()]
     if sha256(original) != expected:
@@ -88,12 +88,19 @@ def export_one(bundle, experiment, model_id, classes, rows, pixels, output):
     def predict(batch):
         return tf.identity(keras(batch, training=False), name="scores")
 
-    tf2onnx.convert.from_function(predict, input_signature=signature, opset=17, output_path=str(draft))
-    onnx.checker.check_model(str(draft))
+    if existing is None:
+        tf2onnx.convert.from_function(predict, input_signature=signature, opset=17, output_path=str(draft))
+        candidate_path = draft
+    else:
+        candidate_path = existing / target.name
+        prior = read_json(candidate_path.with_suffix(".parity.json"))["summary"]
+        if prior["keras_sha256"] != expected or prior["onnx_sha256"] != sha256(candidate_path):
+            raise ValueError(f"Existing conversion does not match the recorded hashes: {model_id}.")
+    onnx.checker.check_model(str(candidate_path))
     options = ort.SessionOptions()
     options.intra_op_num_threads = 4
     options.inter_op_num_threads = 2
-    session = ort.InferenceSession(str(draft), sess_options=options, providers=["CPUExecutionProvider"])
+    session = ort.InferenceSession(str(candidate_path), sess_options=options, providers=["CPUExecutionProvider"])
     reference, candidate, keras_seconds, onnx_seconds = predict_all(keras, session, pixels)
     expected_shape = (len(rows), len(classes))
     if reference.shape != expected_shape or candidate.shape != expected_shape:
@@ -115,8 +122,8 @@ def export_one(bundle, experiment, model_id, classes, rows, pixels, output):
         "num_samples": len(rows),
         "num_classes": len(classes),
         "keras_sha256": expected,
-        "onnx_sha256": sha256(draft),
-        "onnx_bytes": draft.stat().st_size,
+        "onnx_sha256": sha256(candidate_path),
+        "onnx_bytes": candidate_path.stat().st_size,
         "keras_seconds": keras_seconds,
         "onnx_cpu_seconds": onnx_seconds,
         "top1_agreement": float((original_labels == conversion_labels).mean()),
@@ -133,7 +140,8 @@ def export_one(bundle, experiment, model_id, classes, rows, pixels, output):
     print(json.dumps(result, sort_keys=True), flush=True)
     if result["top1_agreement"] != 1 or result["max_absolute_probability_difference"] > 1e-3:
         raise ValueError(f"ONNX candidate failed its parity gate: {model_id}.")
-    draft.replace(target)
+    if existing is None:
+        draft.replace(target)
     fixture = {
         "summary": result,
         "class_names": classes,
@@ -152,6 +160,8 @@ def main():
     parser.add_argument("--experiment", required=True)
     parser.add_argument("--models", nargs="+", choices=MODELS, default=MODELS)
     parser.add_argument("--per-class", type=int, default=3)
+    parser.add_argument("--reference-experiment", help="Select a common, identically held-out test panel")
+    parser.add_argument("--existing-onnx", type=Path, help="Verify previous exports and write only new parity reports")
     args = parser.parse_args()
     if args.per_class < 1:
         parser.error("--per-class must be positive")
@@ -161,11 +171,20 @@ def main():
     bundle = args.artifacts / "runs" / registry[args.experiment]
     data = bundle / "dataset"
     classes = read_json(data / "dataset_metadata.json")["class_names"]
-    rows = held_out_rows(read_json(data / "split_manifest.json"), classes, args.per_class)
+    local_rows = read_json(data / "split_manifest.json")
+    reference = args.reference_experiment or args.experiment
+    reference_data = args.artifacts / "runs" / registry[reference] / "dataset"
+    if read_json(reference_data / "dataset_metadata.json")["class_names"] != classes:
+        raise ValueError("Reference experiment uses a different class order.")
+    local_test = { (row["path"], row["sha256_rgb"], row["class_id"])
+                   for row in local_rows if row["split"] == "test" }
+    rows = held_out_rows(read_json(reference_data / "split_manifest.json"), classes, args.per_class)
+    if any((row["path"], row["sha256_rgb"], row["class_id"]) not in local_test for row in rows):
+        raise ValueError("The selected panel is not identically held out in the target experiment.")
     pixels = verified_pixels(args.dataset, rows)
     args.output.mkdir(parents=True, exist_ok=True)
     for model_id in args.models:
-        export_one(bundle, args.experiment, model_id, classes, rows, pixels, args.output)
+        export_one(bundle, args.experiment, model_id, classes, rows, pixels, args.output, args.existing_onnx)
         tf.keras.backend.clear_session()
 
 

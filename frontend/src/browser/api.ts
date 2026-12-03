@@ -96,9 +96,15 @@ export async function browserRequest(path: string, init?: RequestInit) {
     case '/metrics':
       return research.metrics
     case '/models':
-      return research.models.map((model) => ({
-        ...model, status: Object.hasOwn(assets, `${experiment}/${model.id}`) ? 'installed' : 'missing',
-      }))
+      return research.models.map((model) => {
+        if (Object.hasOwn(assets, `${experiment}/${model.id}`)) return { ...model, status: 'installed' }
+        const reason = model.id === 'custom_cnn'
+          ? 'This deployment is missing the browser model file.'
+          : model.id === 'resnet50'
+            ? 'Pretrained weight rights are unresolved. The browser download is also about 94 MB.'
+            : 'Pretrained weight rights for public online use and redistribution are unresolved.'
+        return { ...model, status: 'missing', message: reason }
+      })
     case '/predict':
       if (init?.body instanceof FormData) return predict(experiment, init.body, research, assets)
       break

@@ -8,7 +8,7 @@ AgroVision AI is a research application for classifying leaf photographs into **
 ![TensorFlow 2.20](https://img.shields.io/badge/TensorFlow-2.20-FF6F00)
 ![React 19](https://img.shields.io/badge/React-19-087EA4)
 
-[Live demo](https://agrovision-ai-jade.vercel.app/) · [FULL CNN model release](https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI/releases/tag/v1.0.0) · [Research results](#research-results) · [Run on Windows](#run-on-windows) · [Deployment](docs/DEPLOYMENT.md)
+[Live demo](https://agrovision-ai-jade.vercel.app/) · [QUICK CNN model release](https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI/releases/tag/v1.1.0) · [FULL CNN model release](https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI/releases/tag/v1.0.0) · [Research results](#research-results) · [Run on Windows](#run-on-windows) · [Deployment](docs/DEPLOYMENT.md)
 
 ## Highlights
 
@@ -100,7 +100,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 
 The launcher prints the actual local URL, normally `http://127.0.0.1:8000/`. The API schema is available at `/docs`. Setup needs internet access to install dependencies. After setup, the application uses local files and the installed Windows CPU runtime.
 
-A fresh source clone shows Keras models as unavailable until you import a trusted evaluated bundle. Use your own notebook exports or a private bundle supplied by the maintainer, and verify its SHA-256. The public FULL CNN ONNX asset runs in the browser edition.
+A fresh source clone shows Keras models as unavailable until you import a trusted evaluated bundle. Use your own notebook exports or a private bundle supplied by the maintainer, and verify its SHA-256. The public QUICK and FULL CNN ONNX assets run in the browser edition.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\downloads\full-63a0a0dd0ce760a2-cumulative.zip
@@ -128,7 +128,7 @@ Run `.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app` and, in a secon
 
 ## Online edition
 
-The [Vercel demo](https://agrovision-ai-jade.vercel.app/) runs the optimized FULL Custom CNN in the browser with ONNX Runtime Web. Images stay on the device. QUICK and the transfer models appear in research analytics, with browser predictions available for the FULL CNN. The [model card](docs/FULL-CUSTOM-CNN-MODEL-CARD.md) covers parity and limitations, and the [model provenance](docs/MODEL_PROVENANCE.md) explains the separate CC BY-SA 3.0 release.
+The [Vercel demo](https://agrovision-ai-jade.vercel.app/) runs the optimized Custom CNN for both QUICK and FULL with ONNX Runtime Web. Images stay on the device. All six models appear in research analytics. MobileNetV2 and ResNet50 remain available for local inference while their pretrained weight rights are reviewed. [Six-model parity and latency](docs/BROWSER_MODEL_VERIFICATION.md) · [Publication rights](docs/ONLINE_MODEL_RIGHTS.md)
 
 ## Limitations and author
 

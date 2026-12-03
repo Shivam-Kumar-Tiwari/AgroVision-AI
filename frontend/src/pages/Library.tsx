@@ -52,9 +52,9 @@ export function About() {
       </dl></section>
       <section className="card section-card"><h2>Model setup</h2>
         {browserInference ? <>
-          <p>The browser edition uses the optimized FULL Custom CNN. The QUICK results and other evaluated models remain available for research comparison.</p>
+          <p>The browser edition uses the optimized Custom CNN for each available experiment. All six evaluated models appear in the research comparison.</p>
           <p>Leaf images stay on your device. The browser downloads the model and runs it locally. AgroVision is a free academic classifier for PlantVillage labels. Consult a qualified specialist for field diagnosis.</p>
-          <p>Trained on original PlantVillage images by David P. Hughes and Marcel Salathé. FULL CNN browser weights are available under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+          <p>Trained on original PlantVillage images by David P. Hughes and Marcel Salathé. The released CNN browser weights use <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
         </> : <>
           <p>Import a trusted training bundle to enable predictions and evaluation analytics. When QUICK and FULL are installed, use the experiment selector to switch between them.</p>
           <p>Start the Windows application by opening <code>Start_AgroVision.cmd</code>.</p>

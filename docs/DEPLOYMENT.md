@@ -4,7 +4,7 @@
 
 The Windows Research Edition runs on loopback with all six evaluated QUICK and FULL Keras models in the private research workspace. The public source contains the frontend, API, tests, notebooks, and sanitized research analytics.
 
-The [production site](https://agrovision-ai-jade.vercel.app/) runs on Vercel Hobby. The [GitHub repository](https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI) is public and connected to Vercel. The [v1.0.0 release](https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI/releases/tag/v1.0.0) carries the approved FULL Custom CNN ONNX, model card, attribution and checksums. Inference runs in the browser, so the deployment has no prediction API URL or inference server.
+The [production site](https://agrovision-ai-jade.vercel.app/) runs on Vercel Hobby. The [GitHub repository](https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI) is public and connected to Vercel. The browser loads the approved FULL CNN from [v1.0.0](https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI/releases/tag/v1.0.0) and the approved QUICK CNN from [v1.1.0](https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI/releases/tag/v1.1.0). Each release carries the model, attribution and checksums. Inference runs in the browser.
 
 [Hosting feasibility, measured footprints, and platform limits](CLOUD_FEASIBILITY.md)
 
@@ -24,7 +24,7 @@ flowchart LR
 
 The browser reads comparison and analytics from static QUICK and FULL research summaries, downloads the selected model on first use, and retains one active inference session. Image pixels stay on the visitor’s device. A single analysis runs at a time. Use HTTPS for any future hosted build. SHA-256 verification uses Web Crypto, which requires a secure context such as HTTPS or local loopback.
 
-The hosted browser edition offers predictions from the optimized FULL Custom CNN. All six evaluated snapshots appear in the static research pages. Across 114 held-out images covering all 38 classes, the browser and Keras agreed on every top-1 and ordered top-three prediction. The largest probability difference was 4.77e-7.
+The hosted browser edition offers predictions from the optimized Custom CNN for QUICK and FULL. All six evaluated snapshots appear in the static research pages. On a single held-out 114-image panel covering 38 classes, both desktop Edge and mobile viewport emulation matched Keras on every top-1 and ordered top-three prediction for all six exports. [Parity and latency results](BROWSER_MODEL_VERIFICATION.md)
 
 In a production Edge test, an uncached healthy apple prediction took 18.15 s from click to result, including the model and WebAssembly downloads, with 45.9 ms of model time. A subsequent potato early blight prediction took 125.6 ms from click to result, with 32.5 ms of model time. Both matched Keras. These measurements depend on the browser, device and connection. The 26.01 ms research figure uses the local Windows CPU protocol, including preprocessing.
 
@@ -70,6 +70,7 @@ Use the loopback URL shown by Vite. In Leaf Detection, choose **FULL**, select *
 | `AGROVISION_API_PORT` | Changes the local Vite proxy target port. |
 | `AGROVISION_ARTIFACTS_DIR` | Overrides the FastAPI directory for imported research artifacts. |
 | `AGROVISION_RELEASE_CNN_SHA256` | Provisioned in Vercel Preview and Production. The build downloads the version-pinned GitHub release model and checks its byte length, SHA-256 and frozen class order. |
+| `AGROVISION_RELEASE_QUICK_CNN_SHA256` | Pins the approved QUICK CNN asset. The build includes QUICK when this variable is configured alongside the required FULL pin. |
 
 `vercel.json` uses the repository root, the Vite framework preset, `npm --prefix frontend ci`, the guarded build, and `frontend/dist` output. Explicit SPA rewrites support the application pages on refresh. Store credentials in the account or a secret store. Frontend `VITE_` values are public.
 
