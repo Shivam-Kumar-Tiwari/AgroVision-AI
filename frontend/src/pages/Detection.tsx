@@ -141,7 +141,7 @@ export function Detection({ experiment }: { experiment?: Experiment }) {
               <h3>{result.prediction.disease}</h3><p>{result.prediction.species}</p></div>
             <div className="confidence"><strong>{percent(result.prediction.confidence)}</strong><small>Confidence</small></div>
           </div>
-          <p className="model-line">{result.model_name} · {experiment?.mode ?? result.experiment_id} · {result.inference_ms.toFixed(2)} ms {browserInference ? 'on-device inference' : 'CPU inference'}</p>
+          <p className="model-line">{result.model_name} · {experiment?.id === result.experiment_id ? experiment.mode : result.experiment_id} · {result.inference_ms.toFixed(2)} ms {browserInference ? 'on-device inference' : 'CPU inference'}</p>
           {result.warning && <p className="notice" role="status"><AlertTriangle size={16} />{result.warning}</p>}
           <h3 className="subheading">Top predictions</h3>
           <div className="probabilities">{result.top_predictions.map((prediction) => <div key={prediction.class_id}>

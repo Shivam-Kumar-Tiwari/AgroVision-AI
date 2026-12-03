@@ -87,7 +87,13 @@ export async function browserRequest(path: string, init?: RequestInit) {
     ...entry, installed_models: Object.keys(assets).filter((key) => key.startsWith(`${entry.id}/`)).length,
   }))
   if (url.pathname === '/experiments') return { ...inventory, experiments }
-  const experiment = url.searchParams.get('experiment_id') ?? inventory.default_id
+  const predictionForm = url.pathname === '/predict' && init?.body instanceof FormData ? init.body : undefined
+  const submitted = predictionForm?.get('experiment_id')
+  const query = url.searchParams.get('experiment_id')
+  if (submitted !== null && submitted !== undefined && (typeof submitted !== 'string' || (query && submitted !== query))) {
+    throw new Error('The prediction specifies an invalid experiment.')
+  }
+  const experiment = submitted ?? query ?? inventory.default_id
   if (!experiment || !experiments.some((entry) => entry.id === experiment)) throw new Error('This experiment is unavailable.')
   const research = await documentData<Research>(`/research/${experiment}.json`)
   switch (url.pathname) {
@@ -106,7 +112,7 @@ export async function browserRequest(path: string, init?: RequestInit) {
         return { ...model, status: 'missing', message: reason }
       })
     case '/predict':
-      if (init?.body instanceof FormData) return predict(experiment, init.body, research, assets)
+      if (predictionForm) return predict(experiment, predictionForm, research, assets)
       break
   }
   throw new Error('The browser edition does not support this request.')
