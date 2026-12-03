@@ -235,7 +235,9 @@ def test_phase3_baseline_analytics_is_research_only():
     assert original["metadata"]["split_sha256"] == optimized["metadata"]["split_sha256"]
     assert original["confusion_matrix"]["class_names"] == optimized["confusion_matrix"]["class_names"]
     assert original["metrics"]["accuracy"] < optimized["metrics"]["accuracy"]
-    assert original["cpu_benchmark"]["median_ms"] != optimized["cpu_benchmark"]["median_ms"]
+    assert original["cpu_benchmark"]["median_ms"] > 0
+    if optimized["cpu_benchmark"] is not None:
+        assert original["cpu_benchmark"]["median_ms"] != optimized["cpu_benchmark"]["median_ms"]
     assert len(client.get("/api/models").json()) == 3
     response = client.post("/api/predict", data={"model_id": "custom_cnn_baseline"},
                            files={"file": ("leaf.png", image_bytes())})

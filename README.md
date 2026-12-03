@@ -92,6 +92,8 @@ The benchmark covers image preparation and synchronized inference on an Intel Co
 Install [64-bit Python 3.11 or 3.12](https://www.python.org/downloads/windows/), [Node.js 22.12+ with npm](https://nodejs.org/en/download), and the Windows runtime listed in the [TensorFlow installation guide](https://www.tensorflow.org/install/pip). Open the clone in PowerShell.
 
 ```powershell
+git clone https://github.com/Shivam-Kumar-Tiwari/AgroVision-AI.git
+Set-Location AgroVision-AI
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 .\Start_AgroVision.cmd
 ```
@@ -132,7 +134,7 @@ The [Vercel demo](https://agrovision-ai-jade.vercel.app/) runs the optimized FUL
 
 The trained models classify a predefined set of crop conditions. PlantVillage’s controlled backgrounds and incomplete leaf identifiers limit what the benchmark says about field images, unfamiliar crops, and visibly similar conditions. A softmax score expresses the model’s ranking among known classes. AgroVision AI is an academic classifier. Seek independent field assessment for diagnosis and treatment decisions.
 
-**Shivam Kumar** · B.Tech Computer Science and Engineering · Dev Bhoomi Uttarakhand University
+**Shivam Kumar** · B.Tech Computer Science and Engineering · Dev Bhoomi Uttarakhand University. [GitHub profile](https://github.com/Shivam-Kumar-Tiwari)
 
 [PlantVillage benchmark](https://doi.org/10.3389/fpls.2016.01419) · [MobileNetV2](https://openaccess.thecvf.com/content_cvpr_2018/html/Sandler_MobileNetV2_Inverted_Residuals_CVPR_2018_paper.html) · [ResNet](https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html) · [Keras transfer learning](https://keras.io/guides/transfer_learning/)
 
